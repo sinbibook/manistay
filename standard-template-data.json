@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.20.0",
-    "generatedAt": "2026-12-07T00:54:47.851275808Z",
+    "version": "1.21.0",
+    "generatedAt": "2026-12-07T01:11:40.251172990Z",
     "templateType": "trip_d",
     "propertyId": "6120bb1f-ec69-48b8-bd22-7211ba39fce1",
     "homepageId": "7a4ae342-342d-4d17-a955-241fdd73fdda"
@@ -330,8 +330,8 @@
       {
         "thumbnail": [
           {
-            "id": "8dae0655-300f-4feb-88ad-8c1d11c25542",
-            "url": "https://bookingplay-media.s3.amazonaws.com/item_images/2026/02/11/qbpUJ8LaGfQj.jpg",
+            "id": "b1ea45f7-2635-4bb3-8b49-634a3f6dceac",
+            "url": "https://bookingplay-media.s3.amazonaws.com/item_images/2026/02/11/wDuF3nU4saKb.jpg",
             "sortOrder": 1,
             "description": "",
             "isSelected": true,
@@ -340,8 +340,8 @@
         ],
         "exterior": [
           {
-            "id": "b1ea45f7-2635-4bb3-8b49-634a3f6dceac",
-            "url": "https://bookingplay-media.s3.amazonaws.com/item_images/2026/02/11/wDuF3nU4saKb.jpg",
+            "id": "8dae0655-300f-4feb-88ad-8c1d11c25542",
+            "url": "https://bookingplay-media.s3.amazonaws.com/item_images/2026/02/11/qbpUJ8LaGfQj.jpg",
             "sortOrder": 2,
             "description": "",
             "isSelected": true,
@@ -752,25 +752,9 @@
                     "blockId": null
                   },
                   {
-                    "id": "01a24dfe-fc5f-7a13-89d4-6605fba092e5",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/7a4ae342-342d-4d17-a955-241fdd73fdda/index_hero/1796604885547-9w5bbggk1p.jpg",
-                    "sortOrder": 1,
-                    "description": "",
-                    "isSelected": true,
-                    "blockId": null
-                  },
-                  {
                     "id": "01a24dfe-fd06-7af9-b704-3e16692a30cb",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/7a4ae342-342d-4d17-a955-241fdd73fdda/index_hero/1796604885552-r6f4i38ixa.jpg",
-                    "sortOrder": 2,
-                    "description": "",
-                    "isSelected": true,
-                    "blockId": null
-                  },
-                  {
-                    "id": "01a24dfe-fc01-7c87-9845-31810817b167",
-                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/7a4ae342-342d-4d17-a955-241fdd73fdda/index_hero/1796604885552-lttojq98ln.jpg",
-                    "sortOrder": 3,
+                    "sortOrder": 1,
                     "description": "",
                     "isSelected": true,
                     "blockId": null
@@ -778,6 +762,22 @@
                   {
                     "id": "01a24dfe-fc00-743c-8070-0eb62df68679",
                     "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/7a4ae342-342d-4d17-a955-241fdd73fdda/index_hero/1796604885552-1j23py4ft9.jpg",
+                    "sortOrder": 2,
+                    "description": "",
+                    "isSelected": true,
+                    "blockId": null
+                  },
+                  {
+                    "id": "01a24dfe-fc5f-7a13-89d4-6605fba092e5",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/7a4ae342-342d-4d17-a955-241fdd73fdda/index_hero/1796604885547-9w5bbggk1p.jpg",
+                    "sortOrder": 3,
+                    "description": "",
+                    "isSelected": true,
+                    "blockId": null
+                  },
+                  {
+                    "id": "01a24dfe-fc01-7c87-9845-31810817b167",
+                    "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/7a4ae342-342d-4d17-a955-241fdd73fdda/index_hero/1796604885552-lttojq98ln.jpg",
                     "sortOrder": 4,
                     "description": "",
                     "isSelected": true,
