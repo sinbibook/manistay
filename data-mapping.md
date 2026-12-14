@@ -387,21 +387,22 @@ hero.images[isSelected] 기준:
 
 ## nearby-attractions.html (주변여행지)
 
-> main.html의 hero(`sub_visual svisual`) + about(`main_about`) 시각 언어 재사용. about은 **블록 배열**이라 블록마다 한 행을 동적 생성한다. 섹션 `enabled=false`면 `404.html`로 리다이렉트(표준 동작).
+> main.html의 hero(`sub_visual svisual`) 구조 + 원본 travel.html 의 카드(`tour_wrap`). about은 **블록 배열**이라 블록마다 카드 하나를 동적 생성한다. 섹션 `enabled=false`면 `404.html`로 리다이렉트(표준 동작).
 
 | data-\* 속성                      | 요소                                   | JSON 경로                                                                          |
 | --------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------- |
 | `data-nearby-hero-slides`         | `.sub_visual .svisual .swiper-wrapper` | `pages.nearbyAttractions.sections[0].hero.images[isSelected]` (배경 슬라이드)      |
-| `data-nearby-about-blocks`        | `#content` 블록 컨테이너               | `pages.nearbyAttractions.sections[0].about[]` (블록마다 `.main_about` 생성)        |
+| `data-nearby-about-blocks`        | `#content` 블록 컨테이너               | `pages.nearbyAttractions.sections[0].about[]` (블록마다 카드 `li` 생성)           |
 | `data-nearby-closing-description` | 푸터 위 `.main_reserve .cont p`        | `pages.index.sections[0].closing.description` (index/main 공용, 배경 real_bg 정적) |
 | `data-booking-link`               | 클로징 예약하기 `<a>`                  | `property.realtimeBookingId` (header-footer-mapper 공통 처리)                      |
 
-- 각 about 블록(`.main_about > .cont > .fl/.fr`) 매핑:
-  - `.fl .img` (배경) ← `block.images[isSelected][0].url` (없으면 empty placeholder) — **이미지**
-  - `.fr .txt .btxt` ← `block.title` — **타이틀**
-  - `.fr .txt .stxt.mg60t` ← `block.description` (\n→`<br>`, 없으면 생략) — **설명**
-  - `.fr .txt .stxt.cap.mg40t` ← `block.images[isSelected][0].description` (없으면 생략) — **이미지설명**
-- 레이아웃은 전 블록 동일(이미지 좌/텍스트 우). 좌우 교차가 필요하면 별도 CSS 추가 필요.
+- 각 about 블록(`.tour_wrap .list li > .vc`) 매핑 — 원본 travel.html 과 같은 흰 카드 2열(모바일 1열) + 테이프:
+  - `.img p` (배경) ← `block.images[isSelected][0].url` (없으면 empty placeholder) — **이미지**
+  - `.txt .btxt` ← `block.title` (없으면 생략) — **타이틀**
+  - `.txt .stxt` ← `block.images[isSelected][0].description` (없으면 생략) — **이미지설명**
+  - `.txt .ctxt p` ← `block.description` (\n→`<br>`, 없으면 생략) — **설명**
+- 히어로 이미지가 1장이면 화살표·페이징(`.visual_control`)을 숨긴다 (원본에 없음).
+- ABOUT 서브탭(`#snb_wrap`)은 외부풍경 · 주변관광지 · 오시는길. main / directions 의 주변관광지 탭은 `data-travel-menu` 라 `enabled=false` 면 안 나온다.
 - **메뉴 노출/404**: 헤더 ABOUT > 주변관광지(`data-travel-menu`)는 `nearbyAttractions.enabled=false`면 숨김. 매퍼는 `sections[0]` 없음 또는 `enabled=false`면 **무조건** `404.html`로 리다이렉트(c/l/e 동일, preview 포함). `layout-map`도 동일 방식(`layoutMap.enabled`, `isLayoutMapEnabled()`).
 
 ## 팝업 (popup)

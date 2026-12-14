@@ -5352,8 +5352,12 @@ header
   font-size: 14px;
   line-height: 1.5;
   color: #797979;
+  font-weight: 500;
   padding-top: 2.66em;
   word-break: keep-all;
+}
+.reser-wrap .info_box dd p {
+  font-weight: inherit;
 }
 .reser-wrap .info_box dd + dt {
   padding-top: 100px;
