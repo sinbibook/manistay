@@ -311,19 +311,24 @@ hero.images[isSelected] 기준:
 | `data-room-list-nav`       | `#snb_wrap ul`                             | `roomtypes[]` (미리보기 li 뒤 동적 생성, 현재 객실 `active`/`on`). 미리보기 li 는 `layoutMap` 꺼지면 숨김 |
 | `data-room-name`           | info `.btxt` + 표 객실명(PC/모바일)        | `roomtypes[current].name`                                                                            |
 | `data-room-structure`      | info `.stxt` + 표 유형(PC/모바일)          | `rooms[j].roomStructures[0] + "/ " + totalRoomCount 값≥1 한글` (id 매칭)                             |
-| `data-room-image-main`     | info `.fl .img p` (배경)                   | `roomtypes[current]` interior[0]                                                                     |
-| `data-room-thumbs`         | info `.fr ul` (li 배경, 2칸)               | `roomtypes[current]` interior 4·5번째(`[3]`, `[4]`)                                                  |
-| `data-room-thumbs-m`       | info `.mobile ul` (li>img, 2칸)            | PC 와 같은 interior 4·5번째(`[3]`, `[4]`) — 예전엔 1·2번째라 PC 와 사진이 달랐다                      |
+| `data-room-image-main`     | info `.fl .img p` (배경)                   | 새 방식: 컨셉 및 외경 1번째 · 예전 방식: interior[0] (아래 「조각컷」)                                 |
+| `data-room-thumbs`         | info `.fr ul` (li 배경, 2칸)               | 새 방식: 컨셉 및 외경 2·3번째(없는 칸은 숨김) · 예전 방식: interior 4·5번째(`[3]`, `[4]`)             |
+| `data-room-thumbs-m`       | info `.mobile ul` (li>img, 2칸)            | PC 와 같은 사진                                                                                       |
 | `data-room-intro`          | `.inst h3`                                 | `rooms[j].roomInfo` (영문 `.stit`은 정적)                                                            |
 | `data-room-base-occupancy` | 표 기준(PC/모바일)                         | `rooms[j].baseOccupancy`                                                                             |
 | `data-room-max-occupancy`  | 표 최대(PC/모바일)                         | `rooms[j].maxOccupancy`                                                                              |
 | `data-room-size`           | 표 평형(PC)                                | `rooms[j].size + "평"`                                                                               |
 | `data-room-amenities`      | `.table_text` 집기품목(PC/모바일)          | `rooms[j].amenities.join(', ')`                                                                      |
-| `data-room-gallery`        | `.list` (li p배경+img 순서 주입, 5칸 고정) | `roomtypes[current]` 컨셉 및 외경(`roomtype_exterior`, isSelected) 순서대로 (scaleAni 레이아웃 유지) |
+| `data-room-gallery`        | `.list` (li p배경+img, 5칸)                | 새 방식: 컨셉 및 외경 중 상단에 쓰고 남은 장, 장수별 배치 · 예전 방식: 컨셉 및 외경을 5칸에 순서대로 |
 | `data-room-list-slides`    | `.main_room .preivew .swiper-wrapper`      | `roomtypes[]` (+rooms id매칭 구조, 미리보기 슬라이더)                                                |
 | `data-booking-link`        | info 예약하기 `<a>`                        | `property.realtimeBookingId` (header-footer-mapper 공통 처리)                                        |
 | `data-room-floorplan-section` | `.room_floorplan` (제목 없음, 이미지 한 장) | 평면도 이미지가 없으면 **섹션 전체 미노출** |
 | `data-room-floorplan-image` | `.room_floorplan img` | 원본 객실 상세의 평면도 영역에서 크롤링된 이미지 |
+
+**조각컷 (2026-12-14)** — `pages.room[].sections[0].gallery.description` 에 `pieces-top:N` 이 있으면 새 방식이다.
+크롤러가 원본 조각컷(상단 반원 1 + 오른쪽 2, 하단 `.list`)을 전부 컨셉 및 외경에 원본 순서대로 담고, 앞 N장(최대 3)이 상단이다.
+하단 몫이 5장 이상이면 왼쪽 2 + 오른쪽 위 2 + 와이드 1, 3~4장이면 왼쪽 2 + 와이드 1(`.list.is-3`, 와이드는 왼쪽 두 장 높이만큼 늘림),
+3장 미만이면 `.list` 를 숨긴다. 표시가 없는 예전 임포트분은 상단 = 내부 사진, 하단 = 외경 5칸 그대로다(재임포트해야 바뀜).
 
 - 이미지 영역은 각 영역이 지정한 category(hero/info=interior, 갤러리=exterior, 미리보기=thumbnail)에서 `isSelected` 이미지를 순서대로 채우며, 없으면 `ImageHelpers` empty placeholder.
 
